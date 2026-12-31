@@ -1,0 +1,14 @@
+services:
+  spark:
+    image: apache/spark:3.5.5
+    container_name: taxi_lakehouse_spark
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: tail -f /dev/null
+    ports:
+      - "4041:4040"
+    volumes:
+      - ./transformations:/opt/spark-apps
+      - ./data:/opt/spark-data
+      - ./scripts:/opt/spark-scripts
